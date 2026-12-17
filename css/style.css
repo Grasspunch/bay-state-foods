@@ -1,6 +1,6 @@
-/* Bay State Foods & Liquors: friendly grocery catalog. White ground, rounded cards, deep blue brand colour, DM Sans.
+/* Bay State Liquors & Foods: friendly grocery catalog. White ground, rounded cards, sign blue and yellow brand colours (from the store's sign), DM Sans; logo in Jost.
    The brand colour variables keep their old names (--red, --red-d, --red-t) from the template; they hold the blue. */
-:root{color-scheme:light;--bg:#f5f1e4;--ink:#1b1814;--mute:#6b655b;--soft:#ece6d3;--line:#e0d9c6;--red:#1d4f91;--red-d:#163d72;--red-t:#e0e8f4;--green:#1f7a3d;--script:"Yellowtail","Brush Script MT",cursive;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--r:14px}
+:root{color-scheme:light;--bg:#f5f1e4;--ink:#1b1814;--mute:#6b655b;--soft:#ece6d3;--line:#e0d9c6;--red:#2f5d9b;--red-d:#244a7d;--red-t:#e3ebf6;--yellow:#f3d64e;--green:#1f7a3d;--logo:"Jost","Futura","Century Gothic",var(--sans);--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:130px;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
@@ -43,9 +43,11 @@ a.tb-mid:hover,a.tb-mid:focus-visible{text-decoration:underline;text-underline-o
 .hdr-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
 .logo-cat{width:38px;height:32px;color:var(--ink)}
-.logo-txt{display:flex;flex-direction:column;line-height:1}
-.logo-txt b{font-family:var(--script);font-size:34px;font-weight:400;line-height:.9;letter-spacing:0;color:var(--red)}
-.logo-txt small{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-top:2px;color:var(--ink)}
+/* logo: a small copy of the yellow shop sign with blue letters and diamonds */
+.logo-txt{display:inline-flex;flex-direction:column;align-items:center;line-height:1;padding:7px 14px 6px;background:var(--yellow);font-family:var(--logo);color:var(--red);text-transform:uppercase}
+.logo-txt b{font-size:25px;font-weight:700;letter-spacing:.07em}
+.logo-txt small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:9.5px;font-weight:700;letter-spacing:.18em}
+.logo-txt i{font-style:normal;font-size:.85em;letter-spacing:0}
 .hsearch{position:relative;max-width:680px;width:100%;justify-self:center}
 .hsearch input{border-radius:999px;padding:0 56px 0 20px;min-height:46px;background:#fff;border-color:var(--line)}
 .hsearch input:focus{background:#fff}
@@ -132,7 +134,7 @@ a.tb-mid:hover,a.tb-mid:focus-visible{text-decoration:underline;text-underline-o
 .card{position:relative;display:flex;flex-direction:column;background:none;border:0;border-radius:var(--r);padding:0 0 6px;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .card:focus{outline:none}
 .card .pic{transition:box-shadow .15s ease}
-.card:focus-visible .pic,.card:active .pic,.card.sel .pic{box-shadow:0 0 0 4px rgba(29,79,145,.22)}
+.card:focus-visible .pic,.card:active .pic,.card.sel .pic{box-shadow:0 0 0 4px rgba(47,93,155,.22)}
 .card .pic img,.card .pic svg{transition:transform .25s ease}
 .card:hover .pic img,.card:hover .pic svg{transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){.card .pic img,.card .pic svg{transition:none}}
@@ -404,9 +406,9 @@ body.gated{overflow:hidden}
 .gate-card:focus{outline:none}
 .gate-card p{margin:0}
 .gate-badge{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);font-weight:800;font-size:17px}
-.gate-logo{align-items:center;margin-bottom:10px}
-.gate-logo b{font-size:54px}
-.gate-logo small{font-size:13px;margin-top:4px}
+.gate-logo{align-self:center;margin-bottom:14px;padding:10px 20px 8px}
+.gate-logo b{font-size:38px}
+.gate-logo small{font-size:12px;margin-top:5px}
 .gate-btns{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:4px}
 .gate-btns .btn{width:100%;justify-content:center}
 .age-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
@@ -416,10 +418,8 @@ body.gated{overflow:hidden}
 /* footer */
 .foot{margin-top:56px;background:var(--ink);color:var(--bg)}
 /* wave stripe above the footer */
-.foot-waves{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='22' viewBox='0 0 140 22'%3E%3Cpath d='M-70 11Q-35 3 0 11T70 11T140 11T210 11V22H-70Z' fill='%231b1814'/%3E%3Cpath d='M-70 11Q-35 3 0 11T70 11T140 11T210 11' fill='none' stroke='%231d4f91' stroke-width='6'/%3E%3C/svg%3E") 0 100%/140px 22px repeat-x,#fff}
+.foot-waves{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='22' viewBox='0 0 140 22'%3E%3Cpath d='M-70 11Q-35 3 0 11T70 11T140 11T210 11V22H-70Z' fill='%231b1814'/%3E%3Cpath d='M-70 11Q-35 3 0 11T70 11T140 11T210 11' fill='none' stroke='%232f5d9b' stroke-width='6'/%3E%3C/svg%3E") 0 100%/140px 22px repeat-x,#fff}
 .foot .logo-cat{color:#000;filter:drop-shadow(1px 0 0 var(--bg)) drop-shadow(-1px 0 0 var(--bg)) drop-shadow(0 1px 0 var(--bg)) drop-shadow(0 -1px 0 var(--bg))}
-.foot .logo-txt b{color:#9dbbe8}
-.foot .logo-txt small{color:var(--bg)}
 .foot .small{color:rgba(245,241,228,.72)}
 .foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-top:44px;padding-bottom:36px}
 .foot-brand p{max-width:32ch;color:rgba(245,241,228,.72);margin-top:14px}
@@ -457,7 +457,6 @@ body.gated{overflow:hidden}
 .vphoto{width:100%;height:0;min-height:100%;object-fit:cover;object-position:50% 20%;display:block;background:#ecebe8;border-radius:16px}
 .vh2{margin:40px 0 14px;font-size:26px}
 .vmap{border-radius:16px;overflow:hidden;border:1px solid #e8e8e6;background:#f3f3f2;height:340px}
-.vmap-side{height:auto;min-height:340px}
 .vmap iframe{display:block;width:100%;height:100%;border:0}
 .vband{margin:40px 0 -56px;background:#f5f5f3;padding:56px 0 60px;text-align:center}
 .vband h2{margin-bottom:18px;font-size:24px}

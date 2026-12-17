@@ -1,4 +1,4 @@
-// Cloudflare settings for the Bay State Foods & Liquors site. Setup steps: SETUP-CLOUDFLARE.md
+// Cloudflare settings for the Bay State Liquors & Foods site. Setup steps: SETUP-CLOUDFLARE.md
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bay-state-foods",

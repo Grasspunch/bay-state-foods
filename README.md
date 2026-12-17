@@ -1,4 +1,4 @@
-# Bay State Foods & Liquors website
+# Bay State Liquors & Foods website
 
 1418 Beacon St, Brookline, MA 02446. Built from the Linden Superette site; it has its own Cloudflare worker (`bay-state-foods`) and database (`bay-state`), so deploying it never touches Linden's live site.
 
@@ -29,7 +29,7 @@ In the demo, changes are saved in the browser's localStorage only (`baystate.cat
 Follow SETUP-CLOUDFLARE.md (free plan). Then `npm run deploy` after each change to the files.
 
 ## Store photos
-There are no photos of the store yet, so the home page slides are solid colours and the Hours & directions page shows the map. To add photos, see `images/store/README.txt`. Use photos the store took or owns; pictures found on Google Images are usually copyrighted.
+The home page slides and the Hours & directions page use the store's own photos in `images/store/` (see the README there). Use photos the store took or owns; pictures found on Google Images are usually copyrighted.
 
 ## Placeholder product photos
 **Demo only.** `js/photos.js` points each item at a product photo found through Google and Bing Images, loaded straight from retailer sites (Walmart, Kroger, Total Wine and others). They need an internet connection, a retailer can move or remove one at any time (that item then shows a plain photo placeholder), and they are not licensed for the live site. Before launch, replace them with the store's own photos: save each to `images/products/` (names are in `images/products/FILE-NAMES.txt`) and point the item at that path in `js/photos.js`, or set it per item in the owner portal. `node fetch-photos.mjs` is another option: it downloads Open Food Facts photos (CC BY-SA) and rewrites `js/photos.js`.
