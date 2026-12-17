@@ -47,7 +47,9 @@ a.tb-mid:hover,a.tb-mid:focus-visible{text-decoration:underline;text-underline-o
 .logo-txt{display:inline-flex;flex-direction:column;align-items:center;line-height:1;padding:7px 14px 6px;background:var(--yellow);font-family:var(--logo);color:var(--red);text-transform:uppercase}
 .logo-txt b{font-size:25px;font-weight:700;letter-spacing:.07em}
 .logo-txt small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:9.5px;font-weight:700;letter-spacing:.18em}
-.logo-txt i{display:inline-block;font-style:normal;font-size:1.2em;line-height:.8;letter-spacing:0;transform:scaleX(.7)}
+/* the curved diamonds from the sign, with their cross lines */
+.logo-txt .dia{flex:none;width:1.05em;height:1.55em;margin-block:-.3em;fill:currentColor;stroke:var(--red-d);stroke-width:.9;stroke-linejoin:round}
+.logo-txt .dia .x{fill:none;stroke-width:.7}
 .hsearch{position:relative;max-width:680px;width:100%;justify-self:center}
 .hsearch input{border-radius:999px;padding:0 56px 0 20px;min-height:46px;background:#fff;border-color:var(--line)}
 .hsearch input:focus{background:#fff}
