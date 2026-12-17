@@ -143,13 +143,12 @@
     const src = imgSrc(it);
     return src ? `<img src="${esc(src)}" alt="${esc(it.name)}" referrerpolicy="no-referrer" data-fb="${esc(it.id || "")}">` : NOIMG;
   };
-  /* hero slides. Each one is a solid colour (bg: "red" or "dark") until the store has its own photos:
-     save them to images/store/ and add img: "images/store/<file>.jpg" (and pos for the focus point) to a slide. */
+  /* hero slides: the store's own photos (images/store/). pos is the part of the photo to keep in view.
+     A slide without img shows a solid colour instead (bg: "red" or "dark"). */
   const SLIDES = [
-    { bg: "red", t: "Your neighborhood store on Beacon Street.", p: "Snacks, cold drinks, groceries, beer, wine and spirits. Open daily from 10 AM.", p21: "Snacks, cold drinks, groceries and everyday essentials. Open daily from 10 AM.", cta: "Shop all", h: "shop" },
-    { bg: "dark", t: "Cold beer, always cold.", p: "6 packs, 12 packs and 30 racks straight from the cooler.", cta: "Shop beer", h: "beer", adult: true },
-    { bg: "red", t: "Wine night, sorted.", p: "Weeknight reds, crisp whites and bubbles.", pp: "Weeknight reds, crisp whites and bubbles, most under $20.", cta: "Shop wine", h: "wine", adult: true },
-    { bg: "dark", t: "Everyday basics, right around the corner.", p: "Groceries, household essentials and late-night snacks, a few steps from home.", cta: "Shop everyday", h: "everyday" }
+    { img: "images/store/storefront.jpg", pos: "50% 5%", t: "Your neighborhood store on Beacon Street.", p: "Snacks, cold drinks, groceries, beer, wine and spirits. Open daily from 10 AM.", p21: "Snacks, cold drinks, groceries and everyday essentials. Open daily from 10 AM.", cta: "Shop all", h: "shop" },
+    { img: "images/store/wine-beer-aisle.jpg", pos: "50% 45%", t: "Wine night, sorted.", p: "Reds, whites, rosé and craft beer, aisle after aisle.", cta: "Shop wine", h: "wine", adult: true },
+    { img: "images/store/cooler.jpg", pos: "50% 40%", t: "Cold drinks, ready to go.", p: "Water, seltzer, sports drinks and soda, straight from the cooler.", cta: "Shop cold drinks", h: "beverages" }
   ];
   let cur = 0, timer = null, slides = SLIDES;
   const slidesEl = $("#slides");

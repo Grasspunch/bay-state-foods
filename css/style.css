@@ -457,7 +457,6 @@ body.gated{overflow:hidden}
 .vphoto{width:100%;height:0;min-height:100%;object-fit:cover;object-position:50% 20%;display:block;background:#ecebe8;border-radius:16px}
 .vh2{margin:40px 0 14px;font-size:26px}
 .vmap{border-radius:16px;overflow:hidden;border:1px solid #e8e8e6;background:#f3f3f2;height:340px}
-.vmap-side{height:auto;min-height:340px}
 .vmap iframe{display:block;width:100%;height:100%;border:0}
 .vband{margin:40px 0 -56px;background:#f5f5f3;padding:56px 0 60px;text-align:center}
 .vband h2{margin-bottom:18px;font-size:24px}
