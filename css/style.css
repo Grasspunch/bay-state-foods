@@ -1,6 +1,6 @@
 /* Bay State Foods & Liquors: friendly grocery catalog. White ground, rounded cards, sign blue and yellow brand colours (from the store's sign), DM Sans; logo in Jost.
    The brand colour variables keep their old names (--red, --red-d, --red-t) from the template; they hold the blue. */
-:root{color-scheme:light;--bg:#f5f1e4;--ink:#1b1814;--mute:#6b655b;--soft:#ece6d3;--line:#e0d9c6;--red:#2f5d9b;--red-d:#244a7d;--red-t:#e3ebf6;--yellow:#f3d64e;--sign:#43474b;--green:#1f7a3d;--logo:"Jost","Futura","Century Gothic",var(--sans);--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--r:14px}
+:root{color-scheme:light;--bg:#f5f1e4;--ink:#1b1814;--mute:#6b655b;--soft:#ece6d3;--line:#e0d9c6;--red:#2f5d9b;--red-d:#244a7d;--red-t:#e3ebf6;--yellow:#f3d64e;--green:#1f7a3d;--logo:"Jost","Futura","Century Gothic",var(--sans);--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:130px;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
@@ -44,7 +44,7 @@ a.tb-mid:hover,a.tb-mid:focus-visible{text-decoration:underline;text-underline-o
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
 .logo-cat{width:38px;height:32px;color:var(--ink)}
 /* logo: a small copy of the yellow shop sign with blue letters and diamonds */
-.logo-txt{display:inline-flex;flex-direction:column;align-items:center;line-height:1;padding:7px 14px 6px;background:var(--yellow);border:2px solid var(--sign);border-radius:6px;font-family:var(--logo);color:var(--red);text-transform:uppercase}
+.logo-txt{display:inline-flex;flex-direction:column;align-items:center;line-height:1;padding:7px 14px 6px;background:var(--yellow);font-family:var(--logo);color:var(--red);text-transform:uppercase}
 .logo-txt b{font-size:25px;font-weight:700;letter-spacing:.07em}
 .logo-txt small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:9.5px;font-weight:700;letter-spacing:.18em}
 .logo-txt i{font-style:normal;font-size:.85em;letter-spacing:0}
