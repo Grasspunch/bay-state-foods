@@ -9,7 +9,7 @@ Static site with no build step. On Cloudflare a small worker (`worker/index.js`)
 cd ~/Projects/bay-state-foods
 npm run dev
 ```
-Then open http://localhost:3000. (Any static server works, e.g. `python3 -m http.server 3000`.) This is the demo: the portal saves in your browser only. To try the live version locally, see SETUP-CLOUDFLARE.md (`npm run cf:dev`).
+Then open http://localhost:3000. (Any static server works, e.g. `python3 -m http.server 3000`.) This is the demo: the portal saves in your browser only. To test the real version on your Mac with a local database before anything goes to Cloudflare, see "Test everything on your Mac first" in SETUP-CLOUDFLARE.md (`npm run cf:dev`, http://localhost:8787).
 
 ## Pages (hash routes)
 - `#home` landing: cover, featured items, departments, shop cat, hours and directions
