@@ -3,7 +3,7 @@
    retailers' sites (Walmart, Kroger, Total Wine and others). They are not licensed for the live site: replace them
    with your own photos (save to images/products/ and point the name at that path) or run fetch-photos.mjs before launch.
    Any image that fails to load falls back to the drawing. */
-window.LINDEN_PHOTOS = {
+window.STORE_PHOTOS = {
   "Bud Light 12 pack": "https://i5.walmartimages.com/asr/a55ca719-62bf-46b1-8219-ca8e79fded00.f7d90dec88c530348f5fe0bf6cc68330.jpeg?odnHeight=600&odnWidth=600&odnBg=FFFFFF",
   "Miller Lite 12 pack": "https://images.wegmans.com/is/image/wegmanscsprod/250823_PrimaryImage?v=8150323da19f63ae60c67a29d6ece8be4cbbe46a",
   "Coors Light 30 pack": "https://images.wegmans.com/is/image/wegmanscsprod/237942_PrimaryImage?v=698b423f1344f611dbf3219e9d8faab4f2a1fd0c",

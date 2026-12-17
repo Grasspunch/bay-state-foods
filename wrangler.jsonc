@@ -1,7 +1,7 @@
-// Cloudflare settings for the Linden Superette site. Setup steps: SETUP-CLOUDFLARE.md
+// Cloudflare settings for the Bay State Foods & Liquors site. Setup steps: SETUP-CLOUDFLARE.md
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "linden-superette",
+  "name": "bay-state-foods",
   "main": "worker/index.js",
   "compatibility_date": "2025-11-01",
   // the site's own files; .assetsignore keeps the worker code and settings private
@@ -13,9 +13,10 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "linden",
-      // replace with the id that `npx wrangler d1 create linden` prints
-      "database_id": "0765add2-9fbd-467c-b5da-7b6ea1abec76"
+      "database_name": "bay-state",
+      // replace with the id that `npx wrangler d1 create bay-state` prints.
+      // Never paste Linden's id here: this site must have its own database.
+      "database_id": "REPLACE-WITH-BAY-STATE-DATABASE-ID"
     }
   ],
   "observability": { "enabled": true }

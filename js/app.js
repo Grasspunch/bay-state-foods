@@ -1,7 +1,7 @@
 {
   /* ---------- data ---------- */
-  const KEY = "linden.catalog.v2", AGE = "linden.age21", AUTH = "linden.owner";
-  const DEPTS = window.LINDEN_DEPTS, BLURBS = window.LINDEN_BLURBS, SALES = window.LINDEN_SALES || {}, PHOTOS = window.LINDEN_PHOTOS || {};
+  const KEY = "baystate.catalog.v2", AGE = "baystate.age21", AUTH = "baystate.owner";
+  const DEPTS = window.STORE_DEPTS, BLURBS = window.STORE_BLURBS, SALES = window.STORE_SALES || {}, PHOTOS = window.STORE_PHOTOS || {};
   const LIQ = new Set(DEPTS.liquor);
   const CATS = [...DEPTS.liquor, ...DEPTS.everyday];
   const $ = s => document.querySelector(s);
@@ -12,7 +12,7 @@
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
     del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  const sample = () => window.LINDEN_SAMPLE.map((r, i) => ({
+  const sample = () => window.STORE_SAMPLE.map((r, i) => ({
     id: "s" + (i + 1), name: r[0], category: r[1], price: r[2], salePrice: SALES[r[0]] ?? null, size: r[3],
     featured: !!r[5], inStock: !!r[6], description: "", image: "", photo: ""
   }));
@@ -23,7 +23,7 @@
     try { items = JSON.parse(store.get(KEY)) || sample(); } catch (e) { items = sample(); }
     items.forEach(it => { if (RENAMED[it.category]) it.category = RENAMED[it.category]; });
     /* sample items added after a browser saved its catalog (e.g. Ice Cream) are merged in once */
-    const SEEN = "linden.sample.n", fresh = sample(), seen = Number(store.get(SEEN) || 100);
+    const SEEN = "baystate.sample.n", fresh = sample(), seen = Number(store.get(SEEN) || 100);
     if (seen < fresh.length) {
       const have = new Set(items.map(i => i.id));
       fresh.slice(seen).forEach(it => { if (!have.has(it.id)) items.push(it); });
@@ -31,10 +31,10 @@
     }
     store.set(SEEN, String(fresh.length));
   };
-  /* talks to the worker; the X-Linden header tells it the request comes from this site */
+  /* talks to the worker; the X-Store header tells it the request comes from this site */
   const api = async (method, path, body, type = "application/json") => {
     const r = await fetch(path, { method, credentials: "same-origin", cache: "no-store",
-      headers: { "X-Linden": "1", ...(body ? { "content-type": type } : {}) },
+      headers: { "X-Store": "1", ...(body ? { "content-type": type } : {}) },
       body: body == null ? undefined : type === "application/json" ? JSON.stringify(body) : body });
     let data = {}; try { data = await r.json(); } catch (e) {}
     return { ok: r.ok, status: r.status, data };
@@ -68,7 +68,7 @@
   const adult = () => store.get(AGE) === "yes";
   const shown = () => adult() ? items : items.filter(i => !isLiq(i));
   /* the owner turns prices on or off for visitors in the portal; the portal itself always shows them */
-  const SETTINGS = "linden.settings";
+  const SETTINGS = "baystate.settings";
   let showPrices = false;
   const onSale = it => it.salePrice != null && it.salePrice !== "" && Number(it.salePrice) < Number(it.price);
   const nowPrice = it => onSale(it) ? Number(it.salePrice) : Number(it.price);
@@ -90,7 +90,7 @@
     }
   }, true);
 
-  if (window.LINDEN_PHOTO_CREDIT) $("#credit").hidden = false;
+  if (window.STORE_PHOTO_CREDIT) $("#credit").hidden = false;
 
   /* ---------- age gate ---------- */
   const gate = $("#gate");
@@ -143,12 +143,13 @@
     const src = imgSrc(it);
     return src ? `<img src="${esc(src)}" alt="${esc(it.name)}" referrerpolicy="no-referrer" data-fb="${esc(it.id || "")}">` : NOIMG;
   };
-  /* hero: the store's own photos (images/store/) */
+  /* hero slides. Each one is a solid colour (bg: "red" or "dark") until the store has its own photos:
+     save them to images/store/ and add img: "images/store/<file>.jpg" (and pos for the focus point) to a slide. */
   const SLIDES = [
-    { img: "images/store/storefront.jpg", pos: "50% 12%", t: "Your corner store on Brighton Ave.", p: "Snacks, cold drinks, groceries, beer, wine and spirits. Open daily 10 AM to 11 PM.", p21: "Snacks, cold drinks, groceries and everyday essentials. Open daily 10 AM to 11 PM.", cta: "Shop all", h: "shop" },
-    { img: "images/store/beer-cooler.jpg", pos: "50% 15%", t: "Cold beer, always cold.", p: "6 packs, 12 packs and 30 racks straight from the cooler.", cta: "Shop beer", h: "beer", adult: true },
-    { img: "images/store/wine.jpg", pos: "50% 45%", t: "Wine night, sorted.", p: "Weeknight reds, crisp whites and bubbles.", pp: "Weeknight reds, crisp whites and bubbles, most under $20.", cta: "Shop wine", h: "wine", adult: true },
-    { img: "images/store/aisle.jpg", pos: "50% 55%", t: "Everyday basics, right around the corner.", p: "Groceries, household essentials and late-night snacks, a few steps from home.", cta: "Shop everyday", h: "everyday" }
+    { bg: "red", t: "Your neighborhood store on Beacon Street.", p: "Snacks, cold drinks, groceries, beer, wine and spirits. Open daily from 10 AM.", p21: "Snacks, cold drinks, groceries and everyday essentials. Open daily from 10 AM.", cta: "Shop all", h: "shop" },
+    { bg: "dark", t: "Cold beer, always cold.", p: "6 packs, 12 packs and 30 racks straight from the cooler.", cta: "Shop beer", h: "beer", adult: true },
+    { bg: "red", t: "Wine night, sorted.", p: "Weeknight reds, crisp whites and bubbles.", pp: "Weeknight reds, crisp whites and bubbles, most under $20.", cta: "Shop wine", h: "wine", adult: true },
+    { bg: "dark", t: "Everyday basics, right around the corner.", p: "Groceries, household essentials and late-night snacks, a few steps from home.", cta: "Shop everyday", h: "everyday" }
   ];
   let cur = 0, timer = null, slides = SLIDES;
   const slidesEl = $("#slides");
@@ -171,7 +172,7 @@
     $("#hq").placeholder = "Search products…";
     if (cur >= slides.length) cur = 0;
     const n = slides.length, ring = [[slides[n - 1], n - 1, true], ...slides.map((s, i) => [s, i, false]), [slides[0], 0, true]];
-    slidesEl.innerHTML = ring.map(([s, i, copy]) => `<a class="slide photo" href="#${s.h}" style="background-image:url('${s.img}');background-position:${s.pos}" ${copy ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${i + 1} of ${n}: ${esc(s.t)}"`}>
+    slidesEl.innerHTML = ring.map(([s, i, copy]) => `<a class="slide ${s.img ? "photo" : s.bg}" href="#${s.h}"${s.img ? ` style="background-image:url('${s.img}');background-position:${s.pos}"` : ""} ${copy ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${i + 1} of ${n}: ${esc(s.t)}"`}>
       <div><h2>${esc(s.t)}</h2><p>${esc(!adult() && s.p21 ? s.p21 : showPrices && s.pp ? s.pp : s.p)}</p><span class="btn white">${esc(s.cta)}</span></div></a>`).join("");
     jump(cur + 1);
     $("#dots").innerHTML = slides.map((s, i) => `<button aria-label="Slide ${i + 1}"></button>`).join("");
@@ -330,7 +331,7 @@
       ${it.description ? `<p class="d-desc">${esc(it.description)}</p>` : ""}
       <div class="d-acts">
         <a class="btn d-go" href="#visit"><svg aria-hidden="true"><use href="#i-pin"/></svg>Visit store</a>
-        <a class="d-call" href="tel:+16172544826"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to confirm availability</a>
+        <a class="d-call" href="tel:+16172322587"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call to confirm availability</a>
       </div>
       <p class="d-note">${showPrices ? "Prices and availability" : "Availability"} may vary.${isLiq(it) ? " Valid ID required for alcohol purchases." : ""}</p></div></div>`);
   };

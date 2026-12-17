@@ -1,11 +1,11 @@
 /* Sample catalog for the demo. Prices are placeholders until the owner sets real ones.
    Row: [name, category, price, size, shape, featured, inStock, label] */
-window.LINDEN_DEPTS = {
+window.STORE_DEPTS = {
   liquor: ["Beer", "Wine", "Spirits", "Seltzers"],
   everyday: ["Beverages", "Snacks & Candy", "Ice Cream", "Pantry", "Essentials"]
 };
 
-window.LINDEN_BLURBS = {
+window.STORE_BLURBS = {
   Beer: "Kept cold in the back cooler.",
   Wine: "Red, white, rosé and bubbles for dinner or a party.",
   Spirits: "Bottles, pints and nips behind the counter.",
@@ -17,7 +17,7 @@ window.LINDEN_BLURBS = {
   Essentials: "The things you ran out of."
 };
 
-window.LINDEN_SAMPLE = [
+window.STORE_SAMPLE = [
   ["Bud Light 12 pack", "Beer", 17.99, "12 × 12 oz cans", "pack", 0, 1, "BUD LIGHT"],
   ["Miller Lite 12 pack", "Beer", 17.99, "12 × 12 oz cans", "pack", 0, 1, "MILLER"],
   ["Coors Light 30 pack", "Beer", 29.99, "30 × 12 oz cans", "pack", 0, 1, "COORS"],
@@ -131,7 +131,7 @@ window.LINDEN_SAMPLE = [
 ];
 
 /* Sample sale prices (regular price stays in the row above). */
-window.LINDEN_SALES = {
+window.STORE_SALES = {
   "Modelo Especial 12 pack": 17.99,
   "White Claw Variety 12 pack": 17.99,
   "Barefoot Pinot Grigio": 11.99,

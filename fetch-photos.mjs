@@ -11,17 +11,17 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, "images", "products");
 const FORCE = process.argv.includes("--force");
-const UA = "LindenSuperetteSite/0.1 (static prototype)";
+const UA = "BayStateFoodsSite/0.1 (static prototype)";
 const SEARCH_GAP_MS = 6500; // stay under ~10 searches per minute
 
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js", "data.js"), "utf8"), ctx);
-const rows = ctx.window.LINDEN_SAMPLE;
+const rows = ctx.window.STORE_SAMPLE;
 
 fs.mkdirSync(OUT, { recursive: true });
 const photosFile = path.join(ROOT, "js", "photos.js");
 let photos = {};
-try { photos = vm.runInNewContext(fs.readFileSync(photosFile, "utf8") + ";window.LINDEN_PHOTOS", { window: {} }) || {}; } catch {}
+try { photos = vm.runInNewContext(fs.readFileSync(photosFile, "utf8") + ";window.STORE_PHOTOS", { window: {} }) || {}; } catch {}
 const creditsFile = path.join(OUT, "CREDITS.md");
 const creditsJson = path.join(OUT, "credits.json");
 let credits = {};
@@ -71,7 +71,7 @@ for (const [i, r] of rows.entries()) {
     console.log(tag, "– error:", e.message);
     missed.push(name);
   }
-  fs.writeFileSync(photosFile, "/* Product name -> image file. Missing files fall back to the drawing. Updated by fetch-photos.mjs. */\nwindow.LINDEN_PHOTOS = " + JSON.stringify(photos, null, 2) + ";\nwindow.LINDEN_PHOTO_CREDIT = true;\n");
+  fs.writeFileSync(photosFile, "/* Product name -> image file. Missing files fall back to the drawing. Updated by fetch-photos.mjs. */\nwindow.STORE_PHOTOS = " + JSON.stringify(photos, null, 2) + ";\nwindow.STORE_PHOTO_CREDIT = true;\n");
   await sleep(SEARCH_GAP_MS);
 }
 
