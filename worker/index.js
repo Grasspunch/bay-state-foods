@@ -1,5 +1,5 @@
 /*
- * Bay State Foods & Liquors on Cloudflare: serves the site and a small API for the owner portal.
+ * Bay State Liquors & Foods on Cloudflare: serves the site and a small API for the owner portal.
  *
  *   GET  /api/catalog        the catalog and site settings, for every visitor
  *   PUT  /api/catalog        save the catalog (owner only)

@@ -1,4 +1,4 @@
-/* Bay State Foods & Liquors: friendly grocery catalog. White ground, rounded cards, sign blue and yellow brand colours (from the store's sign), DM Sans; logo in Jost.
+/* Bay State Liquors & Foods: friendly grocery catalog. White ground, rounded cards, sign blue and yellow brand colours (from the store's sign), DM Sans; logo in Jost.
    The brand colour variables keep their old names (--red, --red-d, --red-t) from the template; they hold the blue. */
 :root{color-scheme:light;--bg:#f5f1e4;--ink:#1b1814;--mute:#6b655b;--soft:#ece6d3;--line:#e0d9c6;--red:#2f5d9b;--red-d:#244a7d;--red-t:#e3ebf6;--yellow:#f3d64e;--green:#1f7a3d;--logo:"Jost","Futura","Century Gothic",var(--sans);--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--r:14px}
 *{box-sizing:border-box;min-width:0}

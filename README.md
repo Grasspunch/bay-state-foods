@@ -1,4 +1,4 @@
-# Bay State Foods & Liquors website
+# Bay State Liquors & Foods website
 
 1418 Beacon St, Brookline, MA 02446. Built from the Linden Superette site; it has its own Cloudflare worker (`bay-state-foods`) and database (`bay-state`), so deploying it never touches Linden's live site.
 
