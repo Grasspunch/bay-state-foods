@@ -1,0 +1,30 @@
+# Linden's Superette website (front-end prototype)
+
+Static site, no build step and no backend.
+
+## Run locally
+```
+cd lindens-superette
+npm run dev
+```
+Then open http://localhost:3000. (Any static server works, e.g. `python3 -m http.server 3000`.)
+
+## Pages (hash routes)
+- `#home` landing: cover, featured items, departments, shop cat, hours and directions
+- `#shop`, `#liquor`, `#everyday` catalog with search, department and category filters, sort, in-stock toggle, item detail
+- `#admin` demo owner portal: any 4-digit PIN; add, edit, delete, mark sold out, feature on home, upload a photo
+
+Admin changes are saved in the browser's localStorage only (`linden.catalog.v1`). "Copy catalog data" copies the JSON, which is the shape a real backend would store.
+
+## Files
+- `index.html` markup
+- `css/style.css` styles (black and white, Bodoni Moda + Jost)
+- `js/data.js` 100 sample items (50 liquor, 50 everyday), placeholder prices
+- `js/art.js` black and white product drawings used when an item has no photo
+- `js/app.js` catalog, routing, age gate and owner portal
+
+## Deploy on Vercel
+Import the folder or repo, framework preset "Other", no build command, output directory `.` (root).
+
+## Later, for the real owner portal
+Swap localStorage for a hosted store (Supabase, Vercel KV/Postgres, or a headless CMS) and real sign-in.

@@ -1,0 +1,22 @@
+// Cloudflare settings for the Linden Superette site. Setup steps: SETUP-CLOUDFLARE.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "linden-superette",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-11-01",
+  // the site's own files; .assetsignore keeps the worker code and settings private
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/photos/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "linden",
+      // replace with the id that `npx wrangler d1 create linden` prints
+      "database_id": "0765add2-9fbd-467c-b5da-7b6ea1abec76"
+    }
+  ],
+  "observability": { "enabled": true }
+}

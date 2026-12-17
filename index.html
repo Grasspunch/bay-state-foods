@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linden Superette</title>
+<meta name="description" content="Linden Superette, the corner store at 101 Brighton Ave in Allston. Snacks, drinks, everyday essentials, beer, wine and spirits. Open daily 10 AM to 11 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="gate" class="gate" hidden>
+  <div class="gate-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="gate-t" aria-describedby="gate-d">
+    <span class="logo-txt gate-logo" aria-label="Linden Superette"><b>Linden</b><small>Superette</small></span>
+    <h2 id="gate-t">Are you 21 or older?</h2>
+    <p id="gate-d">Confirm your age to browse beer, wine and spirits.</p>
+    <div class="gate-btns">
+      <button class="btn" id="gate-yes">Yes, I'm 21+</button>
+      <button class="btn ghost" id="gate-no">No, browse without alcohol</button>
+    </div>
+    <p class="small">Valid ID required to buy alcohol in-store.</p>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- UI icons: Phosphor Icons (regular weight), MIT license, see licenses/phosphor-icons.txt -->
+  <symbol id="i-search" viewBox="0 0 256 256"><path fill="currentColor" d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 256 256"><path fill="currentColor" d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 256 256"><path fill="currentColor" d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 256 256"><path fill="currentColor" d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 256 256"><path fill="currentColor" d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 256 256"><path fill="currentColor" d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256"><path fill="currentColor" d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 256 256"><path fill="currentColor" d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 256 256"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 256 256"><path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 256 256"><path fill="currentColor" d="M237.33,106.21,61.41,41l-.16-.05A16,16,0,0,0,40.9,61.25a1,1,0,0,0,.05.16l65.26,175.92A15.77,15.77,0,0,0,121.28,248h.3a15.77,15.77,0,0,0,15-11.29l.06-.2,21.84-78,78-21.84.2-.06a16,16,0,0,0,.62-30.38ZM149.84,144.3a8,8,0,0,0-5.54,5.54L121.3,232l-.06-.17L56,56l175.82,65.22.16.06Z"/></symbol>
+  <symbol id="i-prohibit" viewBox="0 0 256 256"><path fill="currentColor" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.56,87.56,0,0,1-20.41,56.28L71.72,60.4A88,88,0,0,1,216,128ZM40,128A87.56,87.56,0,0,1,60.41,71.72L184.28,195.6A88,88,0,0,1,40,128Z"/></symbol>
+  <symbol id="i-instock" viewBox="0 0 256 256"><path fill="currentColor" d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 256 256"><path fill="currentColor" d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 256 256"><path fill="currentColor" d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 256 256"><path fill="currentColor" d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 256 256"><path fill="currentColor" d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 256 256"><path fill="currentColor" d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 256 256"><path fill="currentColor" d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 256 256"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></symbol>
+  <symbol id="i-starfill" viewBox="0 0 256 256"><path fill="currentColor" d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="open"><b>Open daily 10 AM – 11 PM</b></span>
+    <a class="tb-mid" href="https://www.google.com/maps/dir/?api=1&amp;destination=101+Brighton+Ave,+Allston,+MA+02134" target="_blank" rel="noopener" aria-label="Directions to 101 Brighton Ave, Allston (opens Google Maps)">101 Brighton Ave, Allston</a>
+    <span class="nw">(617) 254-4826</span>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="#home" class="logo" aria-label="Linden Superette home">
+      <span class="logo-txt"><b>Linden</b><small>Superette</small></span>
+    </a>
+    <form class="hsearch" id="hsearch" role="search">
+      <label class="sr" for="hq">Search the store</label>
+      <input id="hq" type="search" placeholder="Search products…" autocomplete="off">
+      <button type="submit" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+    </form>
+    <a href="#visit" class="hvisit"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Hours &amp; directions</span></a>
+  </div>
+  <nav class="cnav" aria-label="Departments">
+    <div class="wrap cnav-in" id="cnav"></div>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section data-view="home">
+    <div class="wrap">
+      <div class="hero">
+        <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Featured at Linden">
+          <div class="slides" id="slides"></div>
+          <div class="car-ctrl">
+            <button id="car-prev" aria-label="Previous slide"><svg><use href="#i-left"/></svg></button>
+            <div class="dots" id="dots"></div>
+            <button id="car-next" aria-label="Next slide"><svg><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="side-tiles" id="sidetiles"></div>
+      </div>
+
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section data-view="shop" hidden>
+    <div class="wrap shop">
+      <aside class="side" aria-label="Filters">
+        <div id="sidecats" class="side-list"></div>
+        <div class="side-box">
+          <label class="chk"><input type="checkbox" id="instock"> In stock only</label>
+          <label class="chk"><input type="checkbox" id="onsale"> On sale</label>
+        </div>
+      </aside>
+      <div class="shop-main">
+        <div class="shop-top">
+          <div>
+            <h1 id="shop-title">All products</h1>
+            <p class="small" id="shop-count"></p>
+          </div>
+          <div class="shop-tools">
+          <div class="pills" role="group" aria-label="Filters">
+            <button type="button" class="pill" data-f="instock" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg>In stock</button>
+            <button type="button" class="pill" data-f="onsale" aria-pressed="false"><svg aria-hidden="true"><use href="#i-check"/></svg>On sale</button>
+          </div>
+          <div class="dd" id="sort-dd">
+            <button type="button" class="dd-btn" id="sort-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-menu"><span class="dd-k">Sort by</span> <span id="sort-val">Featured</span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+            <ul class="dd-menu" id="sort-menu" role="listbox" aria-label="Sort by" tabindex="-1" hidden>
+              <li role="option" id="sort-o-feat" data-v="feat" aria-selected="true"><span>Featured</span><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+              <li role="option" id="sort-o-low" data-v="low" aria-selected="false"><span>Price: low to high</span><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+              <li role="option" id="sort-o-high" data-v="high" aria-selected="false"><span>Price: high to low</span><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+              <li role="option" id="sort-o-az" data-v="az" aria-selected="false"><span>Name: A to Z</span><svg aria-hidden="true"><use href="#i-check"/></svg></li>
+            </ul>
+          </div>
+          </div>
+        </div>
+        <p class="qnote" id="qnote" hidden></p>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <h2>Nothing on the shelf matches that</h2>
+          <p>Try another word, or call the store. We probably have it.</p>
+          <button class="btn ghost" id="clear">Clear filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section data-view="admin" hidden>
+    <div class="wrap" id="login">
+      <form class="login" id="login-form">
+        <h1>Owner portal</h1>
+        <p class="small">Add, edit, hide or remove items, and set sale prices.</p>
+        <label for="pin">PIN</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Any 4 digits for the demo">
+        <button class="btn" type="submit">Sign in</button>
+        <p class="small">Demo only: changes are saved in this browser, not on a server yet.</p>
+      </form>
+    </div>
+    <div class="wrap" id="dash" hidden>
+      <div class="dash-head">
+        <div><h1>Products</h1><p class="dash-sub">Manage your store's product catalog.</p></div>
+        <div class="dash-acts">
+          <label class="pshow"><span class="sw"><input type="checkbox" id="showprices"><span></span></span>Show prices on the website</label>
+          <button class="btn" id="add"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add product</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="ppanel">
+        <div class="ptabs" role="group" aria-label="Show products">
+          <button type="button" class="ptab" data-s="all" aria-pressed="true">All products</button>
+          <button type="button" class="ptab" data-s="instock" aria-pressed="false">In stock</button>
+          <button type="button" class="ptab" data-s="out" aria-pressed="false">Out of stock</button>
+          <button type="button" class="ptab" data-s="sale" aria-pressed="false">On sale</button>
+          <button type="button" class="ptab" data-s="pick" aria-pressed="false">Staff picks</button>
+        </div>
+        <div class="ptools">
+          <label class="psearch"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search products</span><input id="aq" type="search" placeholder="Search products…" autocomplete="off"></label>
+          <label class="pcat"><span class="sr">Category</span><select id="acat"></select></label>
+          <button type="button" class="pmore" id="pmore" aria-haspopup="menu" aria-expanded="false" aria-label="More actions"><svg aria-hidden="true"><use href="#i-dots"/></svg></button>
+        </div>
+        <div class="scroll"><table class="items" id="items">
+          <thead><tr><th class="pick"><input type="checkbox" class="ck" id="selall" aria-label="Select all products on this page"></th><th>Product</th><th>Price</th><th>Status</th><th class="c">Staff pick</th><th class="c"><span class="sr">Actions</span></th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <div class="pfoot"><span id="acount" aria-live="polite"></span><span class="pager" id="pager"><button type="button" id="pprev" aria-label="Previous page"><svg aria-hidden="true"><use href="#i-left"/></svg></button><span id="ppage"></span><button type="button" id="pnext" aria-label="Next page"><svg aria-hidden="true"><use href="#i-right"/></svg></button></span></div>
+      </div>
+    </div>
+  </section>
+  <!-- STORE PAGE: hours & directions -->
+  <section data-view="visit" hidden>
+    <div class="wrap vwrap">
+      <h1 class="vh1">Hours &amp; directions</h1>
+      <p class="vlede">Plan your visit to Linden Superette.</p>
+      <div class="vgrid">
+        <div class="vinfo">
+          <div class="vrow">
+            <h2 class="vlabel"><svg aria-hidden="true"><use href="#i-clock"/></svg>Store hours</h2>
+            <p class="vtime">10 AM – 11 PM</p>
+            <p class="vnote">Open every day</p>
+          </div>
+          <div class="vrow">
+            <h2 class="vlabel"><svg aria-hidden="true"><use href="#i-pin"/></svg>Address</h2>
+            <p>101 Brighton Ave<br>Allston, MA 02134</p>
+          </div>
+          <div class="vrow">
+            <h2 class="vlabel"><svg aria-hidden="true"><use href="#i-phone"/></svg>Phone</h2>
+            <p><a class="vtel" href="tel:+16172544826">(617) 254-4826</a></p>
+          </div>
+          <a class="btn vgo" href="https://www.google.com/maps/dir/?api=1&amp;destination=101+Brighton+Ave,+Allston,+MA+02134" target="_blank" rel="noopener"><svg class="i-nav" aria-hidden="true"><use href="#i-nav"/></svg>Get directions</a>
+        </div>
+        <img class="vphoto" src="images/store/storefront.jpg" alt="The Linden Superette storefront on Brighton Ave">
+      </div>
+      <h2 class="vh2">Find us</h2>
+      <div class="vmap"><iframe src="https://maps.google.com/maps?q=101%20Brighton%20Ave%2C%20Allston%2C%20MA%2002134&amp;z=16&amp;output=embed" title="Map of Linden Superette at 101 Brighton Ave, Allston" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <div class="vband">
+      <div class="wrap vwrap">
+        <h2>See what we have in store</h2>
+        <a class="btn ghost" href="#shop">Browse products</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-waves" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a href="#home" class="logo" aria-label="Linden Superette home"><span class="logo-txt"><b>Linden</b><small>Superette</small></span></a>
+      <p>Your neighborhood convenience and liquor store in the heart of Allston.</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Visit us</h2>
+      <p>101 Brighton Ave<br>Allston, MA 02134</p>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=101+Brighton+Ave,+Allston,+MA+02134" target="_blank" rel="noopener">Get directions<svg class="i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+    <div>
+      <h2 class="foot-h">Store hours</h2>
+      <p>Monday – Sunday<br>10 AM – 11 PM</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Contact</h2>
+      <a href="tel:+16172544826" class="nw">(617) 254-4826</a>
+    </div>
+  </div>
+  <div class="wrap foot-base small">
+    <div class="foot-row">
+      <p>Must be 21 or older to purchase alcohol. Please drink responsibly.<span id="credit" hidden> Product photos: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, CC BY-SA.</span></p>
+      <p class="foot-links"><button class="age-link" id="age-link" type="button">Age preferences</button><a href="#admin">Owner portal</a></p>
+    </div>
+    <div class="foot-row">
+      <p>© 2026 Linden Superette.</p>
+      <p>Website by Anthony Luong.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="x" id="m-close" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div id="m-body"></div>
+  </div>
+</div>
+
+<div class="bulk" id="bulk" role="region" aria-label="Selected items" hidden>
+  <span class="bulk-n" id="bulk-n"></span>
+  <span class="bulk-acts">
+    <button type="button" data-b="stock"><svg aria-hidden="true"><use href="#i-prohibit"/></svg><span>Out of stock</span></button>
+    <button type="button" data-b="pick"><svg aria-hidden="true"><use href="#i-star"/></svg><span>Staff pick</span></button>
+    <button type="button" data-b="del" class="bulk-del"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Delete</span></button>
+  </span>
+  <button type="button" class="bulk-x" id="bulk-x" aria-label="Clear selection"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+<div class="pmenu" id="pmenu" role="menu" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

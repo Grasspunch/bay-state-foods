@@ -1,0 +1,103 @@
+Save each product photo in this folder with the file name shown (jpg, png or webp all work).
+Refresh the site and it appears. Anything missing keeps its drawing.
+
+bud-light-12-pack.jpg    Bud Light 12 pack
+miller-lite-12-pack.jpg    Miller Lite 12 pack
+coors-light-30-pack.jpg    Coors Light 30 pack
+corona-extra-12-pack.jpg    Corona Extra 12 pack
+modelo-especial-12-pack.jpg    Modelo Especial 12 pack
+heineken-12-pack.jpg    Heineken 12 pack
+samuel-adams-boston-lager-12-pack.jpg    Samuel Adams Boston Lager 12 pack
+harpoon-ipa-12-pack.jpg    Harpoon IPA 12 pack
+night-shift-santilli-ipa-4-pack.jpg    Night Shift Santilli IPA 4 pack
+allagash-white-4-pack.jpg    Allagash White 4 pack
+guinness-draught-8-pack.jpg    Guinness Draught 8 pack
+narragansett-lager-12-pack.jpg    Narragansett Lager 12 pack
+pabst-blue-ribbon-30-pack.jpg    Pabst Blue Ribbon 30 pack
+stella-artois-12-pack.jpg    Stella Artois 12 pack
+white-claw-variety-12-pack.jpg    White Claw Variety 12 pack
+truly-variety-12-pack.jpg    Truly Variety 12 pack
+high-noon-sun-sips-variety-8-pack.jpg    High Noon Sun Sips Variety 8 pack
+cutwater-lime-margarita-4-pack.jpg    Cutwater Lime Margarita 4 pack
+twisted-tea-original-12-pack.jpg    Twisted Tea Original 12 pack
+smirnoff-ice-6-pack.jpg    Smirnoff Ice 6 pack
+mike-s-hard-lemonade-6-pack.jpg    Mike's Hard Lemonade 6 pack
+sun-cruiser-iced-tea-vodka-4-pack.jpg    Sun Cruiser Iced Tea & Vodka 4 pack
+barefoot-pinot-grigio.jpg    Barefoot Pinot Grigio
+barefoot-cabernet-sauvignon.jpg    Barefoot Cabernet Sauvignon
+apothic-red-blend.jpg    Apothic Red Blend
+josh-cellars-cabernet-sauvignon.jpg    Josh Cellars Cabernet Sauvignon
+kim-crawford-sauvignon-blanc.jpg    Kim Crawford Sauvignon Blanc
+la-marca-prosecco.jpg    La Marca Prosecco
+andre-brut-champagne.jpg    André Brut Champagne
+yellow-tail-shiraz.jpg    Yellow Tail Shiraz
+cupcake-moscato-d-asti.jpg    Cupcake Moscato d'Asti
+meiomi-pinot-noir.jpg    Meiomi Pinot Noir
+woodbridge-chardonnay.jpg    Woodbridge Chardonnay
+franzia-chillable-red.jpg    Franzia Chillable Red
+19-crimes-red-blend.jpg    19 Crimes Red Blend
+sutter-home-white-zinfandel.jpg    Sutter Home White Zinfandel
+tito-s-handmade-vodka.jpg    Tito's Handmade Vodka
+smirnoff-no-21-vodka.jpg    Smirnoff No. 21 Vodka
+new-amsterdam-vodka.jpg    New Amsterdam Vodka
+bacardi-superior-rum.jpg    Bacardi Superior Rum
+captain-morgan-spiced-rum.jpg    Captain Morgan Spiced Rum
+jose-cuervo-especial-gold.jpg    Jose Cuervo Especial Gold
+casamigos-blanco-tequila.jpg    Casamigos Blanco Tequila
+jack-daniel-s-old-no-7.jpg    Jack Daniel's Old No. 7
+jameson-irish-whiskey.jpg    Jameson Irish Whiskey
+fireball-cinnamon-whisky.jpg    Fireball Cinnamon Whisky
+fireball-nip.jpg    Fireball nip
+hennessy-vs-cognac.jpg    Hennessy VS Cognac
+tanqueray-london-dry-gin.jpg    Tanqueray London Dry Gin
+svedka-vodka-pint.jpg    Svedka Vodka pint
+doritos-nacho-cheese.jpg    Doritos Nacho Cheese
+lay-s-classic.jpg    Lay's Classic
+cape-cod-original-kettle-chips.jpg    Cape Cod Original Kettle Chips
+takis-fuego.jpg    Takis Fuego
+cheez-it-original.jpg    Cheez-It Original
+pringles-original.jpg    Pringles Original
+goldfish-cheddar.jpg    Goldfish Cheddar
+smartfood-white-cheddar-popcorn.jpg    Smartfood White Cheddar Popcorn
+utz-sourdough-pretzels.jpg    Utz Sourdough Pretzels
+planters-salted-peanuts.jpg    Planters Salted Peanuts
+slim-jim-original.jpg    Slim Jim Original
+hot-pockets-pepperoni-2-pack.jpg    Hot Pockets Pepperoni 2 pack
+snickers.jpg    Snickers
+reese-s-peanut-butter-cups.jpg    Reese's Peanut Butter Cups
+kit-kat.jpg    Kit Kat
+m-m-s-peanut.jpg    M&M's Peanut
+skittles-original.jpg    Skittles Original
+sour-patch-kids.jpg    Sour Patch Kids
+twix.jpg    Twix
+haribo-goldbears.jpg    Haribo Goldbears
+coca-cola.jpg    Coca-Cola
+diet-coke.jpg    Diet Coke
+sprite.jpg    Sprite
+poland-spring-water.jpg    Poland Spring Water
+gatorade-cool-blue.jpg    Gatorade Cool Blue
+red-bull.jpg    Red Bull
+monster-energy.jpg    Monster Energy
+celsius-sparkling-orange.jpg    Celsius Sparkling Orange
+arizona-green-tea.jpg    Arizona Green Tea
+polar-seltzer-12-pack.jpg    Polar Seltzer 12 pack
+snapple-peach-tea.jpg    Snapple Peach Tea
+liquid-death-mountain-water.jpg    Liquid Death Mountain Water
+hot-coffee.jpg    Hot coffee
+dunkin-iced-coffee.jpg    Dunkin' Iced Coffee
+hood-whole-milk.jpg    Hood Whole Milk
+large-eggs.jpg    Large eggs
+cup-noodles-chicken.jpg    Cup Noodles Chicken
+kraft-mac-cheese.jpg    Kraft Mac & Cheese
+advil.jpg    Advil
+tylenol-extra-strength.jpg    Tylenol Extra Strength
+tums-antacid.jpg    Tums Antacid
+charmin-ultra-soft.jpg    Charmin Ultra Soft
+bounty-paper-towels.jpg    Bounty Paper Towels
+tide-pods.jpg    Tide Pods
+glad-kitchen-trash-bags.jpg    Glad Kitchen Trash Bags
+duracell-aa-batteries.jpg    Duracell AA Batteries
+usb-c-phone-charger.jpg    USB-C Phone Charger
+colgate-toothpaste.jpg    Colgate Toothpaste
+bag-of-ice.jpg    Bag of ice
+friskies-cat-food.jpg    Friskies Cat Food

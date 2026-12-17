@@ -1,0 +1,12 @@
+# files the Cloudflare worker must never serve to visitors
+.*
+worker
+wrangler.jsonc
+wrangler.toml
+node_modules
+package.json
+package-lock.json
+README.md
+SETUP-CLOUDFLARE.md
+fetch-photos.mjs
+*.bak

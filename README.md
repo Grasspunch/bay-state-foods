@@ -1,0 +1,30 @@
+# Linden Superette website
+
+Static site with no build step. On Cloudflare a small worker (`worker/index.js`) saves the owner portal's changes for every visitor: see **SETUP-CLOUDFLARE.md**. Anywhere else it runs as a demo.
+
+## Run locally
+```
+cd ~/Projects/Linden
+npm run dev
+```
+Then open http://localhost:3000. (Any static server works, e.g. `python3 -m http.server 3000`.) This is the demo: the portal saves in your browser only. To try the live version locally, see SETUP-CLOUDFLARE.md (`npm run cf:dev`).
+
+## Pages (hash routes)
+- `#home` landing: cover, featured items, departments, shop cat, hours and directions
+- `#shop`, `#liquor`, `#everyday` catalog with search, department and category filters, sort, in-stock toggle, item detail
+- `#admin` owner portal: add, edit, delete, mark sold out, staff picks, sale prices, upload a photo. On Cloudflare it asks for the owner password; in the demo any 4-digit PIN works.
+
+In the demo, changes are saved in the browser's localStorage only (`linden.catalog.v2`). On Cloudflare they are saved in a D1 database. ··· → Copy data copies the catalog as JSON.
+
+## Files
+- `index.html` markup
+- `css/style.css` styles
+- `js/data.js` 109 sample items, placeholder prices
+- `js/app.js` catalog, routing, age gate and owner portal
+- `worker/index.js`, `wrangler.jsonc`, `.assetsignore` the Cloudflare server and settings
+
+## Put it online
+Follow SETUP-CLOUDFLARE.md (free plan). Then `npm run deploy` after each change to the files.
+
+## Placeholder product photos
+**Demo only.** `js/photos.js` points each item at a product photo found through Google and Bing Images, loaded straight from retailer sites (Walmart, Kroger, Total Wine and others). They need an internet connection, a retailer can move or remove one at any time (that item then shows a plain photo placeholder), and they are not licensed for the live site. Before launch, replace them with the store's own photos: save each to `images/products/` (names are in `images/products/FILE-NAMES.txt`) and point the item at that path in `js/photos.js`, or set it per item in the owner portal. `node fetch-photos.mjs` is another option: it downloads Open Food Facts photos (CC BY-SA) and rewrites `js/photos.js`.
