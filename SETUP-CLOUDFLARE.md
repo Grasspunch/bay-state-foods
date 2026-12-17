@@ -9,7 +9,7 @@ Everything here fits Cloudflare's free plan: Workers (100,000 requests a day) an
 - A free Cloudflare account: https://dash.cloudflare.com/sign-up
 
 ## One-time setup (about 10 minutes)
-Run these in Terminal, in the project folder (`cd ~/Projects/Linden`).
+Run these in Terminal, in the project folder (`cd ~/Projects/bay-state-foods`). You can use the same Cloudflare account as Linden: this site has its own worker name (`bay-state-foods`) and its own database (`bay-state`), so nothing here changes Linden's site.
 
 1. **Sign in to Cloudflare.** A browser window opens; approve it.
    ```
@@ -17,10 +17,10 @@ Run these in Terminal, in the project folder (`cd ~/Projects/Linden`).
    ```
 2. **Create the database.**
    ```
-   npx --yes wrangler@4 d1 create linden
+   npx --yes wrangler@4 d1 create bay-state
    ```
-   It prints a `database_id`. Open `wrangler.jsonc` and replace `00000000-0000-0000-0000-000000000000` with that id.
-3. **Set the owner password.** It asks you to type it; it is stored by Cloudflare as a secret, never in these files. Use a long one (12+ characters).
+   It prints a `database_id`. Open `wrangler.jsonc` and replace `REPLACE-WITH-BAY-STATE-DATABASE-ID` with that id. Do not reuse Linden's database id.
+3. **Set the owner password.** Pick a new one, not Linden's. It asks you to type it; it is stored by Cloudflare as a secret, never in these files. Use a long one (12+ characters).
    ```
    npx --yes wrangler@4 secret put OWNER_PASSWORD
    ```
@@ -29,7 +29,7 @@ Run these in Terminal, in the project folder (`cd ~/Projects/Linden`).
    ```
    npm run deploy
    ```
-   It prints the address, like `https://linden-superette.<your-name>.workers.dev`.
+   It prints the address, like `https://bay-state-foods.<your-name>.workers.dev`.
 
 ## Using it
 - Open `<address>/#admin` and sign in with the owner password. You stay signed in on that device for 30 days.
@@ -52,12 +52,12 @@ OWNER_PASSWORD=pick-a-test-password
 Then run `npm run cf:dev` and open http://localhost:8787. It uses a local test database, separate from the live one.
 
 ## Your own domain (optional)
-In the Cloudflare dashboard: Workers & Pages → linden-superette → Settings → Domains & Routes → Add → Custom domain. The domain must be added to your Cloudflare account first (registering a domain costs money; the workers.dev address is free).
+In the Cloudflare dashboard: Workers & Pages → bay-state-foods → Settings → Domains & Routes → Add → Custom domain. The domain must be added to your Cloudflare account first (registering a domain costs money; the workers.dev address is free).
 
 ## Back up the catalog
 In the portal, ··· → Copy data copies the whole catalog as text. Or:
 ```
-npx --yes wrangler@4 d1 export linden --remote --output backup.sql
+npx --yes wrangler@4 d1 export bay-state --remote --output backup.sql
 ```
 
 ## What's where

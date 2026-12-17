@@ -1,5 +1,5 @@
 /*
- * Linden Superette on Cloudflare: serves the site and a small API for the owner portal.
+ * Bay State Foods & Liquors on Cloudflare: serves the site and a small API for the owner portal.
  *
  *   GET  /api/catalog        the catalog and site settings, for every visitor
  *   PUT  /api/catalog        save the catalog (owner only)
@@ -13,7 +13,7 @@
  * Data lives in a Cloudflare D1 database (binding DB). Tables are created on first use.
  * Everything else (index.html, css, js, images) is served as static files.
  */
-const COOKIE = "linden_owner";
+const COOKIE = "baystate_owner";
 const SESSION_DAYS = 30;
 const MAX_CATALOG = 2_000_000; // bytes of JSON
 const MAX_PHOTO = 1_500_000;   // bytes per photo (D1 rows are capped at 2 MB)
@@ -30,7 +30,7 @@ const hmac = async (secret, msg) => crypto.subtle.sign("HMAC", await hmacKey(sec
 const sameBytes = (a, b) => a.byteLength === b.byteLength && crypto.subtle.timingSafeEqual(a, b);
 
 /* the session is "<expiry>.<signature>", signed with a key made from the password, so changing the password signs everyone out */
-const sessionSecret = env => "linden-session:" + env.OWNER_PASSWORD;
+const sessionSecret = env => "baystate-session:" + env.OWNER_PASSWORD;
 const makeSession = async env => {
   const exp = Date.now() + SESSION_DAYS * 864e5;
   return exp + "." + b64url(await hmac(sessionSecret(env), "owner:" + exp));
@@ -71,7 +71,7 @@ const checkItems = items => {
 };
 
 /* writes must come from the site itself: a custom header that other sites can't send without permission */
-const fromSite = req => req.headers.get("x-linden") === "1";
+const fromSite = req => req.headers.get("x-store") === "1";
 
 export default {
   async fetch(req, env) {
@@ -106,7 +106,7 @@ export default {
       if (!env.OWNER_PASSWORD) return fail(503, "No owner password is set yet. See SETUP-CLOUDFLARE.md.");
       let password = "";
       try { password = String((await req.json()).password || ""); } catch (e) {}
-      const ok = sameBytes(await hmac("linden-login", password), await hmac("linden-login", env.OWNER_PASSWORD));
+      const ok = sameBytes(await hmac("baystate-login", password), await hmac("baystate-login", env.OWNER_PASSWORD));
       if (!ok) {
         await new Promise(r => setTimeout(r, 1000)); // slows down guessing
         return fail(401, "That password isn't right.");
