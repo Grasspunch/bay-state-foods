@@ -14,9 +14,8 @@
     {
       "binding": "DB",
       "database_name": "bay-state",
-      // replace with the id that `npx wrangler d1 create bay-state` prints.
-      // Never paste Linden's id here: this site must have its own database.
-      "database_id": "REPLACE-WITH-BAY-STATE-DATABASE-ID"
+      // Bay State's own database (created with `npx wrangler d1 create bay-state`). Never Linden's.
+      "database_id": "ab6af9bf-572a-4c1e-9850-68cf7218b0e8"
     }
   ],
   "observability": { "enabled": true }
