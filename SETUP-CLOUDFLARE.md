@@ -35,7 +35,7 @@ Run these in Terminal, in the project folder (`cd ~/Projects/bay-state-foods`). 
    ```
    npx --yes wrangler@4 d1 create bay-state
    ```
-   It prints a `database_id`. Open `wrangler.jsonc` and replace `REPLACE-WITH-BAY-STATE-DATABASE-ID` with that id. Do not reuse Linden's database id.
+   It prints a `database_id`. Its id is already in `wrangler.jsonc` (done December 2026). If you ever create it again, answer "n" when Wrangler offers to add it, and put the new id in `wrangler.jsonc` by hand.
 3. **Set the owner password.** Pick a new one, not Linden's. It asks you to type it; it is stored by Cloudflare as a secret, never in these files. Use a long one (12+ characters).
    ```
    npx --yes wrangler@4 secret put OWNER_PASSWORD
